@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inside The Tooth</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
+  <style>
+    :root {
+      /* Apple Colors */
+      --colors-primary: #0066cc;
+      /* Action Blue */
+      --colors-primary-focus: #0071e3;
+      /* Focus Blue */
+      --colors-primary-on-dark: #2997ff;
+      /* Sky Link Blue */
+
+      --colors-canvas: #ffffff;
+      /* Pure White */
+      --colors-canvas-parchment: #f5f5f7;
+      /* Parchment */
+      --colors-surface-pearl: #fafafc;
+      /* Pearl Button */
+      --colors-surface-tile-1: #272729;
+      /* Near-Black Tile 1 */
+      --colors-surface-tile-2: #2a2a2c;
+      /* Near-Black Tile 2 */
+      --colors-surface-tile-3: #252527;
+      /* Near-Black Tile 3 */
+      --colors-surface-black: #000000;
+      /* Pure Black */
+
+      --colors-ink: #1d1d1f;
+      /* Near-Black Ink / Body */
+      --colors-body-muted: #cccccc;
+      /* Muted on dark */
+      --colors-ink-muted-80: #333333;
+      /* Muted body on pearl */
+      --colors-ink-muted-48: #7a7a7a;
+      /* Disabled / fine print */
+
+      --colors-divider-soft: rgba(0, 0, 0, 0.04);
+      --colors-hairline: #e0e0e0;
+
+      /* Spacing */
+      --spacing-xxs: 4px;
+      --spacing-xs: 8px;
+      --spacing-sm: 12px;
+      --spacing-md: 17px;
+      --spacing-lg: 24px;
+      --spacing-xl: 32px;
+      --spacing-xxl: 48px;
+      --spacing-section: 80px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--colors-canvas-parchment);
+      color: var(--colors-ink);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      flex: 1;
+    }
+
+    /* Global Header (Apple-like 2-row navigation) */
+    .global-nav {
+      background: var(--colors-surface-black);
+      height: 44px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      padding: 0 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .global-nav .nav-content {
+      width: 100%;
+      max-width: 1024px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .global-nav .nav-brand {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .global-nav .nav-links-desktop {
+      display: flex;
+      gap: 24px;
+    }
+
+    .global-nav .nav-link-item {
+      color: #cccccc;
+      font-size: 12px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: color 0.2s;
+      letter-spacing: -0.01em;
+    }
+
+    .global-nav .nav-link-item:hover {
+      color: #ffffff;
+    }
+
+    .sub-nav-frosted {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(245, 247, 250, 0.8) 50%, rgba(235, 242, 250, 0.8) 100%);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--colors-hairline);
+      height: 64px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 90;
+      padding: 0 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sub-nav-frosted::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 200%;
+      height: 100%;
+      background: linear-gradient(90deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.3) 25%,
+          rgba(255, 255, 255, 0.5) 50%,
+          rgba(255, 255, 255, 0.3) 75%,
+          transparent 100%);
+      animation: shimmerSweep 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .sub-nav-frosted::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg,
+          transparent 0%,
+          rgba(0, 102, 204, 0.2) 20%,
+          rgba(0, 102, 204, 0.4) 50%,
+          rgba(0, 102, 204, 0.2) 80%,
+          transparent 100%);
+      animation: glowLine 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes navGradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    @keyframes shimmerSweep {
+      0% {
+        transform: translateX(-30%);
+      }
+
+      100% {
+        transform: translateX(30%);
+      }
+    }
+
+    @keyframes glowLine {
+      0%,
+      100% {
+        opacity: 0.4;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    .sub-nav-content {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sub-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-tooth-icon {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 2px 8px rgba(0, 102, 204, 0.25));
+      animation: iconPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes iconPulse {
+      0%,
+      100% {
+        filter: drop-shadow(0 2px 6px rgba(0, 102, 204, 0.25));
+        transform: scale(1);
+      }
+
+      50% {
+        filter: drop-shadow(0 4px 12px rgba(0, 102, 204, 0.4));
+        transform: scale(1.04);
+      }
+    }
+
+    .nav-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .sub-nav-left h2 {
+      font-size: 18px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1d1d1f 0%, #0055b3 50%, #0066cc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+      text-shadow: none;
+      line-height: 1.2;
+    }
+
+    .sub-nav-left .tagline {
+      font-size: 11px;
+      color: rgba(29, 29, 31, 0.6);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    .sub-nav-right {
+      display: flex;
+      align-items: center;
+    }
+
+    .quiz-btn-primary {
+      background: linear-gradient(135deg, #0066cc 0%, #0088ff 100%);
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      letter-spacing: 0.01em;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 102, 204, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .quiz-btn-primary::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+      transform: skewX(-20deg);
+      animation: btnShine 4s ease-in-out infinite;
+    }
+
+    @keyframes btnShine {
+      0%,
+      100% {
+        left: -60%;
+      }
+
+      50% {
+        left: 120%;
+      }
+    }
+
+    .quiz-btn-primary:active {
+      transform: scale(0.95);
+      box-shadow: 0 2px 6px rgba(0, 102, 204, 0.3);
+    }
+
+    .quiz-btn-primary:hover {
+      background: linear-gradient(135deg, #0071e3 0%, #0099ff 100%);
+      box-shadow: 0 6px 20px rgba(0, 102, 204, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    /* Floating particles in navbar */
+    .nav-particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(0, 102, 204, 0.08);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: particleFloat 8s ease-in-out infinite;
+    }
+
+    .nav-particle:nth-child(1) {
+      left: 10%;
+      top: 20%;
+      animation-delay: 0s;
+      animation-duration: 7s;
+    }
+
+    .nav-particle:nth-child(2) {
+      left: 30%;
+      top: 60%;
+      animation-delay: 1.5s;
+      animation-duration: 9s;
+    }
+
+    .nav-particle:nth-child(3) {
+      left: 55%;
+      top: 30%;
+      animation-delay: 3s;
+      animation-duration: 6s;
+    }
+
+    .nav-particle:nth-child(4) {
+      left: 75%;
+      top: 70%;
+      animation-delay: 0.5s;
+      animation-duration: 8s;
+    }
+
+    .nav-particle:nth-child(5) {
+      left: 90%;
+      top: 40%;
+      animation-delay: 2s;
+      animation-duration: 10s;
+    }
+
+    @keyframes particleFloat {
+
+      0%,
+      100% {
+        transform: translateY(0px) scale(1);
+        opacity: 0.3;
+      }
+
+      25% {
+        transform: translateY(-8px) scale(1.5);
+        opacity: 0.7;
+      }
+
+      50% {
+        transform: translateY(-3px) scale(1);
+        opacity: 0.4;
+      }
+
+      75% {
+        transform: translateY(-10px) scale(1.3);
+        opacity: 0.6;
+      }
+    }
+
+    /* Main body layout */
+    #app-body {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      background: var(--colors-canvas-parchment);
+    }
+
+    #right-panel {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 5;
+    }
+
+    #viewer-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    #viewer-container.shifted {
+      width: calc(100% - 504px);
+    }
+
+    #sketchfab-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      /* Soft drop-shadow overlay to product render */
+      filter: drop-shadow(rgba(0, 0, 0, 0.15) 3px 5px 30px);
+    }
+
+    /* Configurator-style Sidebar Panel */
+    #sidebar-panel {
+      position: absolute;
+      left: 32px;
+      top: 80px;
+      width: 320px;
+      max-height: calc(100% - 112px);
+      background: transparent;
+      z-index: 10;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-right: 8px;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #sidebar-panel.collapsed {
+      transform: translateX(-140%);
+    }
+
+    #btn-show-sidebar {
+      position: absolute;
+      left: 32px;
+      top: 80px;
+      z-index: 9;
+      background: var(--colors-canvas);
+      border: 1px solid var(--colors-hairline);
+      color: var(--colors-ink);
+      padding: 10px 18px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      box-shadow: rgba(0, 0, 0, 0.05) 0 4px 12px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #btn-show-sidebar:hover {
+      border-color: var(--colors-ink-muted-48);
+      background: var(--colors-canvas-parchment);
+    }
+
+    #btn-show-sidebar:active {
+      transform: scale(0.95);
+    }
+
+    #sidebar-panel::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    #sidebar-panel::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    #sidebar-panel::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+    }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      padding: 14px 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    .sidebar-close-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--colors-ink-muted-48);
+      font-weight: 600;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      transition: all 0.2s;
+    }
+
+    .sidebar-close-btn:hover {
+      background: rgba(0, 0, 0, 0.05);
+      color: var(--colors-ink);
+    }
+
+    .sidebar-title {
+      font-size: 21px;
+      /* tagline */
+      font-weight: 600;
+      color: var(--colors-ink);
+      letter-spacing: -0.015em;
+      margin-bottom: 4px;
+    }
+
+    .structure-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .structure-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 18px;
+      /* rounded.lg */
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    .structure-item:hover {
+      border-color: rgba(0, 102, 204, 0.25);
+      background: rgba(255, 255, 255, 0.9);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 102, 204, 0.06);
+    }
+
+    .structure-item:active {
+      transform: scale(0.98) translateY(0);
+    }
+
+    .structure-item.active {
+      border-color: var(--colors-primary);
+      background: #ffffff;
+      border-width: 1.5px;
+      padding: 13.5px 17.5px;
+      box-shadow: 0 6px 20px rgba(0, 102, 204, 0.12);
+    }
+
+    .structure-item .dot-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .structure-item .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      display: inline-block;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4), 0 1px 3px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    .structure-item .name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--colors-ink);
+      letter-spacing: -0.01em;
+      transition: color 0.2s;
+    }
+
+    .structure-item.active .name {
+      color: var(--colors-primary);
+    }
+
+    .structure-item .meta-label {
+      font-size: 12px;
+      color: var(--colors-ink-muted-48);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    /* Detail Card */
+    #detail-card {
+      position: absolute;
+      right: 32px;
+      top: 32px;
+      width: 440px;
+      height: calc(100% - 64px);
+      overflow-y: auto;
+      background: var(--colors-canvas);
+      border: 1px solid var(--colors-hairline);
+      border-radius: 18px;
+      /* rounded.lg */
+      padding: 36px;
+      z-index: 30;
+      pointer-events: none;
+      transform: translateX(120%);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #detail-card::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    #detail-card::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    #detail-card::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+    }
+
+    #detail-card.active {
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .close-card {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      cursor: pointer;
+      color: var(--colors-ink);
+      background: var(--colors-canvas-parchment);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .close-card:hover {
+      background: #e8e8ed;
+    }
+
+    .close-card:active {
+      transform: scale(0.92);
+    }
+
+    #card-origin {
+      color: var(--colors-primary);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    #detail-card h2 {
+      font-size: 34px;
+      /* display-md */
+      font-weight: 600;
+      color: var(--colors-ink);
+      letter-spacing: -0.02em;
+      /* Apple tight */
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    /* TTS Audio Button */
+    #btn-audio {
+      position: absolute;
+      top: 24px;
+      right: 68px;
+      cursor: pointer;
+      color: var(--colors-ink);
+      background: var(--colors-canvas-parchment);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    #btn-audio:hover {
+      background: #e8e8ed;
+    }
+
+    #btn-audio.playing {
+      background: var(--colors-primary);
+      color: #ffffff;
+      animation: pulseAudio 1.5s infinite;
+    }
+
+    @keyframes pulseAudio {
+      0% {
+        box-shadow: 0 0 0 0 rgba(0, 102, 204, 0.4);
+      }
+
+      70% {
+        box-shadow: 0 0 0 8px rgba(0, 102, 204, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(0, 102, 204, 0);
+      }
+    }
+
+    /* Premium Quiz Overlay & Modal */
+    #quiz-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      z-index: 200;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #quiz-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background: var(--colors-canvas);
+      border: 1px solid var(--colors-hairline);
+      width: 90%;
+      max-width: 580px;
+      padding: 40px;
+      border-radius: 18px;
+      /* rounded.lg */
+      display: flex;
+      flex-direction: column;
+      transform: scale(0.95);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      box-shadow: rgba(0, 0, 0, 0.15) 0px 15px 40px;
+    }
+
+    #quiz-overlay.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-content h2 {
+      font-size: 28px;
+      /* lead */
+      font-weight: 600;
+      color: var(--colors-ink);
+      letter-spacing: -0.015em;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--colors-hairline);
+      padding-bottom: 12px;
+    }
+
+    #quiz-q {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--colors-ink);
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Option buttons inside quiz styled as Pearl Buttons */
+    #quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .quiz-btn {
+      background: var(--colors-surface-pearl);
+      color: var(--colors-ink-muted-80);
+      padding: 14px 20px;
+      border-radius: 11px;
+      /* rounded.md */
+      cursor: pointer;
+      font-weight: 400;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      border: 3px solid var(--colors-divider-soft);
+      text-align: left;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .quiz-btn:hover {
+      border-color: #d2d2d7;
+      background: var(--colors-canvas);
+    }
+
+    .quiz-btn:active {
+      transform: scale(0.97);
+    }
+
+    #quiz-feedback {
+      font-weight: 600;
+      font-size: 14px;
+      min-height: 24px;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-primary {
+      background: var(--colors-primary);
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      /* rounded.pill */
+      cursor: pointer;
+      font-weight: 400;
+      font-size: 14px;
+      width: 100%;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-primary:hover {
+      background: var(--colors-primary-focus);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.95);
+    }
+
+    /* Reset View & Annotations */
+    #btn-reset-view {
+      position: absolute;
+      bottom: 32px;
+      right: 32px;
+      background: var(--colors-canvas);
+      border: 1px solid var(--colors-hairline);
+      color: var(--colors-ink);
+      padding: 10px 18px;
+      border-radius: 9999px;
+      /* rounded.pill */
+      font-size: 12px;
+      font-weight: 400;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 10;
+    }
+
+    #btn-reset-view:hover {
+      border-color: var(--colors-ink-muted-48);
+    }
+
+    #btn-reset-view:active {
+      transform: scale(0.95);
+    }
+
+    /* Zoom Controls - Right Side */
+    .zoom-controls {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 15;
+    }
+
+    .zoom-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--colors-hairline);
+      color: var(--colors-ink);
+      font-size: 20px;
+      font-weight: 300;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      line-height: 1;
+    }
+
+    .zoom-btn:hover {
+      background: #ffffff;
+      border-color: var(--colors-primary);
+      color: var(--colors-primary);
+      box-shadow: 0 4px 16px rgba(0, 102, 204, 0.15);
+      transform: scale(1.08);
+    }
+
+    .zoom-btn:active {
+      transform: scale(0.92);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .zoom-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .zoom-divider {
+      width: 24px;
+      height: 1px;
+      background: var(--colors-hairline);
+      margin: 0 auto;
+    }
+
+    .viewer-instruction {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--colors-hairline);
+      backdrop-filter: blur(10px);
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-size: 12px;
+      color: var(--colors-ink);
+      pointer-events: none;
+      z-index: 10;
+      text-align: center;
+      letter-spacing: -0.01em;
+      box-shadow: rgba(0, 0, 0, 0.05) 0 4px 12px;
+    }
+
+    #viewer-container.shifted .viewer-instruction {
+      opacity: 0;
+    }
+
+    /* Dynamic Tracking Annotations */
+    #annotations-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 8;
+      overflow: hidden;
+    }
+
+    .track-anno {
+      position: absolute;
+      pointer-events: auto;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      transition: opacity 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .track-anno.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .track-anno .anno-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--colors-primary);
+      border: 2px solid #ffffff;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+      z-index: 2;
+      box-shadow: rgba(0, 0, 0, 0.1) 0 2px 4px;
+    }
+
+    .track-anno .anno-line {
+      width: 32px;
+      height: 0;
+      border-top: 1px dashed var(--colors-ink-muted-48);
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .track-anno .anno-label {
+      background: var(--colors-canvas);
+      border: 1px solid var(--colors-hairline);
+      padding: 8px 14px;
+      border-radius: 12px;
+      box-shadow: rgba(0, 0, 0, 0.08) 0 4px 15px;
+      transition: all 0.2s ease;
+    }
+
+    .track-anno .anno-label .anno-title {
+      color: var(--colors-ink);
+      font-size: 13px;
+      font-weight: 600;
+      display: block;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .track-anno .anno-label .anno-subtitle {
+      color: var(--colors-ink-muted-48);
+      font-size: 11px;
+      font-weight: 400;
+      display: block;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    /* Annotation States */
+    .track-anno:hover .anno-dot {
+      background: #ffffff;
+      border-color: var(--colors-primary);
+      transform: scale(1.2);
+    }
+
+    .track-anno:hover .anno-label {
+      border-color: var(--colors-ink-muted-48);
+    }
+
+    .track-anno.active .anno-dot {
+      background: #ffffff;
+      border-color: var(--colors-primary);
+      border-width: 3px;
+      transform: scale(1.3);
+    }
+
+    .track-anno.active .anno-label {
+      border-color: var(--colors-primary);
+      box-shadow: rgba(0, 102, 204, 0.15) 0 4px 20px;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 850px) {
+      .global-nav {
+        padding: 0 16px;
+      }
+
+      .global-nav .nav-links-desktop {
+        display: none;
+      }
+
+      .sub-nav-frosted {
+        padding: 0 16px;
+        height: 58px;
+      }
+
+      .sub-nav-left .tagline {
+        display: none;
+      }
+
+      .nav-tooth-icon {
+        width: 26px;
+        height: 26px;
+      }
+
+      .sub-nav-left h2 {
+        font-size: 15px;
+      }
+
+      .nav-title-group {
+        gap: 0;
+      }
+
+      #viewer-container.shifted {
+        width: 100%;
+        opacity: 0.2;
+        filter: blur(8px);
+        pointer-events: none;
+      }
+
+      #detail-card {
+        width: 100%;
+        height: 65%;
+        right: 0;
+        top: auto;
+        bottom: 0;
+        border-radius: 20px 20px 0 0;
+        transform: translateY(120%);
+        padding: 28px 20px;
+        z-index: 40;
+      }
+
+      #detail-card.active {
+        transform: translateY(0);
+      }
+
+      .modal-content {
+        width: 95%;
+        padding: 24px;
+      }
+
+      #sidebar-panel {
+        left: 16px;
+        top: 16px;
+        right: 16px;
+        width: auto;
+        height: 68px;
+        padding: 0;
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        z-index: 20;
+      }
+
+      #sidebar-panel::-webkit-scrollbar {
+        height: 0px;
+      }
+
+      .sidebar-title {
+        display: none;
+      }
+
+      .structure-list {
+        flex-direction: row;
+        gap: 8px;
+        width: max-content;
+      }
+
+      .structure-item {
+        padding: 10px 16px;
+        border-radius: 9999px;
+        /* Make pills on mobile */
+        white-space: nowrap;
+      }
+
+      .structure-item.active {
+        padding: 9px 15px;
+      }
+
+      .structure-item .meta-label {
+        display: none;
+      }
+
+      #annotations-container {
+        display: none !important;
+      }
+
+      #btn-reset-view {
+        bottom: 84px;
+        right: 16px;
+      }
+
+      .zoom-controls {
+        right: 12px;
+        gap: 6px;
+      }
+
+      .zoom-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+      }
+
+      .zoom-btn svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .zoom-divider {
+        width: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <!-- Premium Animated Header -->
+    <header class="sub-nav-frosted">
+      <!-- Floating particles -->
+      <span class="nav-particle"></span>
+      <span class="nav-particle"></span>
+      <span class="nav-particle"></span>
+      <span class="nav-particle"></span>
+      <span class="nav-particle"></span>
+      <div class="sub-nav-content">
+        <div class="sub-nav-left">
+          <div class="nav-tooth-icon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+              <path
+                d="M12 2C9.5 2 7.5 3 6.5 4.5C5.5 6 5 8 5 10C5 12 5.5 14 6 15.5C6.5 17 7 18.5 7.5 20C8 21.5 8.5 22 9.5 22C10.5 22 11 21 11.5 19.5C11.8 18.5 12 18 12 18C12 18 12.2 18.5 12.5 19.5C13 21 13.5 22 14.5 22C15.5 22 16 21.5 16.5 20C17 18.5 17.5 17 18 15.5C18.5 14 19 12 19 10C19 8 18.5 6 17.5 4.5C16.5 3 14.5 2 12 2Z"
+                fill="url(#toothGrad)" stroke="rgba(150,220,255,0.5)" stroke-width="0.5" />
+              <defs>
+                <linearGradient id="toothGrad" x1="6" y1="2" x2="18" y2="22">
+                  <stop offset="0%" stop-color="#e0f0ff" />
+                  <stop offset="50%" stop-color="#a0d4ff" />
+                  <stop offset="100%" stop-color="#60b0ff" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="nav-title-group">
+            <h2>Inside The Tooth</h2>
+            <span class="tagline">Eksplorasi Interaktif Struktur Gigi Manusia</span>
+          </div>
+        </div>
+        <div class="sub-nav-right">
+          <button class="quiz-btn-primary" onclick="openQuiz()">Kuis Interaktif</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="app-body">
+      <!-- Show Sidebar Button (when sidebar is hidden) -->
+      <button id="btn-show-sidebar" onclick="toggleSidebar(true)" style="display: flex;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        Struktur Gigi
+      </button>
+
+      <!-- Sidebar Panel Pilih Struktur -->
+      <aside id="sidebar-panel" class="collapsed">
+        <div class="sidebar-header">
+          <h3 class="sidebar-title" style="margin-bottom: 0; font-size: 16px;">Struktur Gigi</h3>
+          <button onclick="toggleSidebar(false)" class="sidebar-close-btn">×</button>
+        </div>
+        <div class="structure-list">
+          <div class="structure-item" data-id="enamel" onclick="selectStructure('enamel')">
+            <div class="dot-wrapper">
+              <span class="dot" style="background: #ffffff;"></span>
+              <span class="name">Email</span>
+            </div>
+            <span class="meta-label">Enamel</span>
+          </div>
+          <div class="structure-item" data-id="dentin" onclick="selectStructure('dentin')">
+            <div class="dot-wrapper">
+              <span class="dot" style="background: #f8e0b0;"></span>
+              <span class="name">Dentin</span>
+            </div>
+            <span class="meta-label">Dentin</span>
+          </div>
+          <div class="structure-item" data-id="pulpa" onclick="selectStructure('pulpa')">
+            <div class="dot-wrapper">
+              <span class="dot" style="background: #e83030;"></span>
+              <span class="name">Kamar Pulpa</span>
+            </div>
+            <span class="meta-label">Pulp</span>
+          </div>
+          <div class="structure-item" data-id="saraf_pembuluh" onclick="selectStructure('saraf_pembuluh')">
+            <div class="dot-wrapper">
+              <span class="dot" style="background: #ffdd44;"></span>
+              <span class="name">Saraf & Pembuluh</span>
+            </div>
+            <span class="meta-label">Vessels</span>
+          </div>
+
+          <div class="structure-item" data-id="cementum" onclick="selectStructure('cementum')">
+            <div class="dot-wrapper">
+              <span class="dot" style="background: #d89840;"></span>
+              <span class="name">Sementum</span>
+            </div>
+            <span class="meta-label">Cementum</span>
+          </div>
+          <div class="structure-item" data-id="ligament" onclick="selectStructure('ligament')">
+            <div class="dot-wrapper">
+              <span class="dot" style="background: #e0a838;"></span>
+              <span class="name">Lig. Periodontal</span>
+            </div>
+            <span class="meta-label">PDL</span>
+          </div>
+          <div class="structure-item" data-id="alveolar" onclick="selectStructure('alveolar')">
+            <div class="dot-wrapper">
+              <span class="dot" style="background: #e0d0a8;"></span>
+              <span class="name">Tulang Alveolar</span>
+            </div>
+            <span class="meta-label">Bone</span>
+          </div>
+          <div class="structure-item" data-id="gingiva" onclick="selectStructure('gingiva')">
+            <div class="dot-wrapper">
+              <span class="dot" style="background: #e85068;"></span>
+              <span class="name">Gusi</span>
+            </div>
+            <span class="meta-label">Gingiva</span>
+          </div>
+        </div>
+      </aside>
+
+      <main id="right-panel">
+        <div id="viewer-container">
+          <iframe id="sketchfab-frame" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking
+            execution-while-out-of-viewport execution-while-not-rendered web-share allowfullscreen
+            mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+
+          <!-- Dynamic Tracking Annotations Container -->
+          <div id="annotations-container"></div>
+
+          <!-- Reset View Button -->
+          <button id="btn-reset-view" onclick="resetCameraView()">Reset Tampilan & Label</button>
+
+          <!-- Zoom Controls -->
+          <div class="zoom-controls">
+            <button class="zoom-btn" onclick="zoomIn()" title="Zoom In">
+              <svg viewBox="0 0 24 24">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+            </button>
+            <div class="zoom-divider"></div>
+            <button class="zoom-btn" onclick="zoomOut()" title="Zoom Out">
+              <svg viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+            </button>
+            <div class="zoom-divider"></div>
+            <button class="zoom-btn" onclick="resetCameraView()" title="Reset View">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 12a9 9 0 1 0 3-6.7" stroke-linecap="round" stroke-linejoin="round" />
+                <polyline points="3 2 3 8 9 8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="viewer-instruction">
+            <span>🖱️ Seret untuk memutar | Scroll untuk zoom</span>
+          </div>
+        </div>
+      </main>
+
+      <!-- Detail Card -->
+      <div id="detail-card">
+        <button class="close-card" onclick="closeCard()">×</button>
+        <button id="btn-audio" onclick="toggleAudio()" title="Dengarkan Penjelasan">🔊</button>
+        <p id="card-origin">EKTODERM</p>
+        <h2 id="card-title">Email (Enamel)</h2>
+        <div id="card-full-content" style="margin-top: 20px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Overlay -->
+  <div id="quiz-overlay">
+    <div class="modal-content">
+      <button class="close-card" onclick="closeQuiz()">×</button>
+      <h2 style="margin-bottom:25px;">KUIS ANATOMI GIGI</h2>
+      <div id="quiz-container">
+        <h3 id="quiz-q" style="margin-bottom:25px; font-size:1.2rem; color:var(--neutral);">Pertanyaan</h3>
+        <div id="quiz-options" style="display:flex; flex-direction:column; gap:12px; margin-bottom:25px;"></div>
+        <p id="quiz-feedback" style="font-weight:700; min-height:28px; margin-bottom:15px;"></p>
+        <button id="quiz-next" class="btn-primary" style="display:none; margin-top:0;" onclick="nextQuiz()">PERTANYAAN
+          SELANJUTNYA</button>
+      </div>
+      <div id="quiz-result" style="display:none; text-align:center; padding: 30px 0;">
+        <h1 style="font-size:4rem; color:var(--primary); margin-bottom:10px;" id="quiz-score">10/10</h1>
+        <p style="margin-bottom:30px; font-size:1.2rem; color:var(--secondary);">Luar biasa! Anda telah menyelesaikan
+          kuis anatomi.</p>
+        <button class="btn-primary" onclick="closeQuiz()">TUTUP KUIS</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOOTH_DATA = {
+      enamel: {
+        id: "enamel", nameID: "Email", nameEN: "Enamel", origin: "Ektoderm (Ameloblas)",
+        composition: { inorganic: 96, organic: 2, water: 4 },
+        desc: "Jaringan aseluler yang termineralisasi melingkupi mahkota anatomis. Merupakan jaringan terkeras dalam tubuh manusia.",
+        overview: "Lapisan terluar mahkota gigi. Ketebalan bervariasi: paling tebal di ujung cusp/incisal (hingga 2.5mm) dan menipis di area semento-enamel junction (CEJ).",
+        struktur: ["Enamel Rods/Prisms: 5-12 juta per gigi, diameter 4-8µm", "Striae of Retzius: Garis pertumbuhan inkremental", "Perikymata: Manifestasi eksternal striae of retzius", "Hunter-Schreger Bands: Pola pita gelap terang", "Gnarled Enamel: Rods yang berjalin kompleks"],
+        klinis: "Karies gigi sering bermula di Pit & Fissure (celah sempit di oklusal). Warna email bervariasi dari kekuningan (termineralisasi baik) hingga abu-abu."
+      },
+      dentin: {
+        id: "dentin", nameID: "Dentin", nameEN: "Dentin", origin: "Mesenkim (Odontoblas)",
+        composition: { inorganic: 70, organic: 20, water: 10 },
+        desc: "Jaringan penyusun utama gigi yang berada di bawah email dan sementum.",
+        overview: "Sangat permeabel karena mengandung tubulus dentin (30.000/mm²). Dibentuk secara terus menerus sepanjang hidup.",
+        struktur: ["Mantle Dentin: Lapisan terluar", "Circumpulpal Dentin: Lapisan utama", "Dentin Primer: Terbentuk sblm erupsi", "Dentin Sekunder: Fisiologis setelah erupsi", "Dentin Tersier (Reparatif): Respons terhadap trauma"],
+        klinis: "Teori Hidrodinamik Sensitivitas: Pergerakan cairan di dalam tubulus dentin memicu respons saraf pada pulpa saat terkena rangsang dingin/panas."
+      },
+      pulpa: {
+        id: "pulpa", nameID: "Pulpa", nameEN: "Dental Pulp", origin: "Mesenkim",
+        composition: { inorganic: 0, organic: 25, water: 75 },
+        desc: "Jaringan lunak di tengah gigi yang berisi pembuluh darah dan saraf.",
+        overview: "Lapisan dari luar ke dalam: Lapisan Odontoblas, Cell-free zone of Weil, Cell-rich zone of Hölh, dan Pulp Core.",
+        struktur: ["Pulp Chamber (Kamar Pulpa)", "Pulp Horns (Tanduk Pulpa)", "Root Canal (Saluran Akar)", "Apical Foramen"],
+        klinis: "Fungsi utama: Formatif (membentuk dentin), Nutritif, Protektif, Defensif (imun), Sensatif (saraf A-delta dan C)."
+      },
+      cementum: {
+        id: "cementum", nameID: "Sementum", nameEN: "Cementum", origin: "Mesenkim (Sementoblas)",
+        composition: { inorganic: 45, organic: 50, water: 5 },
+        desc: "Lapisan jaringan keras tipis yang menutupi akar gigi.",
+        overview: "Fungsi utama adalah memberikan tempat perlekatan bagi serat kolagen Ligamentum Periodontal (Serat Sharpey).",
+        struktur: ["Sementum Aseluler (Primer): Di 1/3 servikal", "Sementum Seluler (Sekunder): Di 1/3 apikal", "Serat Sharpey"],
+        klinis: "Dapat terus terbentuk sepanjang hidup untuk mengkompensasi keausan oklusal."
+      },
+      ligament: {
+        id: "ligament", nameID: "Ligamentum Periodontal", nameEN: "PDL", origin: "Mesenkim",
+        composition: { inorganic: 0, organic: 40, water: 60 },
+        desc: "Jaringan ikat khusus yang menghubungkan akar gigi ke tulang alveolar.",
+        overview: "Bertindak sebagai 'shock absorber' (peredam kejut) saat mengunyah.",
+        struktur: ["Serat Oblique (terbanyak)", "Serat Horizontal", "Serat Apikal", "Serat Transseptal"],
+        klinis: "Mendeteksi tekanan saat mengunyah berkat ujung saraf propioseptif."
+      },
+      alveolar: {
+        id: "alveolar", nameID: "Tulang Alveolar", nameEN: "Alveolar Bone", origin: "Mesenkim",
+        composition: { inorganic: 65, organic: 25, water: 10 },
+        desc: "Bagian dari tulang rahang yang mengelilingi dan menopang akar gigi.",
+        overview: "Struktur yang sangat dinamis, dapat mengalami resorpsi (hilang) jika gigi dicabut.",
+        struktur: ["Cribriform plate (Lamina Dura)", "Spongy Bone (Trabecular)", "Cortical Plate"],
+        klinis: "Tampak sebagai garis radio-opak putih (Lamina Dura) pada foto Rontgen X-Ray."
+      },
+      gingiva: {
+        id: "gingiva", nameID: "Gingiva (Gusi)", nameEN: "Gingiva", origin: "Ektoderm & Mesenkim",
+        composition: { inorganic: 0, organic: 30, water: 70 },
+        desc: "Jaringan mukosa yang menutupi tulang rahang dan mengelilingi leher gigi.",
+        overview: "Gingiva sehat berwarna merah muda (coral pink), tidak berdarah saat sikat gigi.",
+        struktur: ["Marginal Gingiva (Free gingiva)", "Attached Gingiva", "Interdental Papilla"],
+        klinis: "Gingivitis: Peradangan gusi akibat plak."
+      },
+      saraf_pembuluh: {
+        id: "saraf_pembuluh", nameID: "Saraf & Pembuluh Darah", nameEN: "Nerves & Vessels", origin: "Mesenkim",
+        composition: { inorganic: 0, organic: 20, water: 80 },
+        desc: "Jaringan saraf dan pembuluh darah yang menyuplai nutrisi serta menghantarkan sensasi nyeri dari gigi ke otak.",
+        overview: "Terletak di dalam saluran akar gigi dan bersambung dengan pembuluh darah utama rahang melalui foramen apikal.",
+        struktur: ["Saraf A-delta (nyeri tajam cepat)", "Saraf C (nyeri tumpul lambat)", "Arteriolar & Venula", "Pleksus Raschkow"],
+        klinis: "Kerusakan pulpa hingga ke saraf menyebabkan rasa sakit berdenyut spontan (pulpitis irreversible) yang memerlukan perawatan saluran akar (PSA)."
+      }
+    };
+
+    // Audio TTS
+    let currentUtterance = null;
+    function toggleAudio() {
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        document.getElementById('btn-audio').classList.remove('playing');
+        document.getElementById('btn-audio').textContent = '🔊';
+        return;
+      }
+      const data = TOOTH_DATA[currentId];
+      if (!data) return;
+      let textToRead = `${data.nameID} atau ${data.nameEN}. ${data.desc} Gambaran umum: ${data.overview} `;
+      if (data.composition && data.composition.inorganic > 0) {
+        textToRead += `Komposisi mineral: Inorganik ${data.composition.inorganic} persen. `;
+      }
+      if (data.struktur && data.struktur.length > 0) {
+        textToRead += `Struktur mikro meliputi: ${data.struktur.join(', ')}. `;
+      }
+      if (data.klinis && data.klinis !== "-") {
+        textToRead += `Aplikasi klinis: ${data.klinis}`;
+      }
+      textToRead = textToRead.replace(/mm2/g, ' milimeter persegi');
+      currentUtterance = new SpeechSynthesisUtterance(textToRead);
+      currentUtterance.lang = 'id-ID';
+      currentUtterance.rate = 0.95;
+      currentUtterance.onend = () => {
+        document.getElementById('btn-audio').classList.remove('playing');
+        document.getElementById('btn-audio').textContent = '🔊';
+      };
+      document.getElementById('btn-audio').classList.add('playing');
+      document.getElementById('btn-audio').textContent = '⏸️';
+      window.speechSynthesis.speak(currentUtterance);
+    }
+    function stopAudio() {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      const btn = document.getElementById('btn-audio');
+      if (btn) { btn.classList.remove('playing'); btn.textContent = '🔊'; }
+    }
+
+    // Sketchfab Viewer API Integration
+    let defaultCamera = null;
+    function resetCameraView() {
+      if (sketchfabApi && defaultCamera) {
+        sketchfabApi.setCameraLookAt(defaultCamera.position, defaultCamera.target, 1.0);
+      }
+    }
+
+    // Zoom controls
+    function zoomIn() {
+      if (!sketchfabApi) return;
+      sketchfabApi.getCameraLookAt(function (err, camera) {
+        if (err || !camera) return;
+        const pos = camera.position;
+        const target = camera.target;
+        // Move camera 20% closer to target
+        const newPos = [
+          target[0] + (pos[0] - target[0]) * 0.8,
+          target[1] + (pos[1] - target[1]) * 0.8,
+          target[2] + (pos[2] - target[2]) * 0.8
+        ];
+        sketchfabApi.setCameraLookAt(newPos, target, 0.3);
+      });
+    }
+
+    function zoomOut() {
+      if (!sketchfabApi) return;
+      sketchfabApi.getCameraLookAt(function (err, camera) {
+        if (err || !camera) return;
+        const pos = camera.position;
+        const target = camera.target;
+        // Move camera 25% further from target
+        const newPos = [
+          target[0] + (pos[0] - target[0]) * 1.25,
+          target[1] + (pos[1] - target[1]) * 1.25,
+          target[2] + (pos[2] - target[2]) * 1.25
+        ];
+        sketchfabApi.setCameraLookAt(newPos, target, 0.3);
+      });
+    }
+
+    const iframe = document.getElementById('sketchfab-frame');
+    const uid = '5ebeadf0b40940ca93a4ced5cfe0abb2';
+    const client = new Sketchfab(iframe);
+    let sketchfabApi = null;
+
+    client.init(uid, {
+      success: function onSuccess(api) {
+        sketchfabApi = api;
+        api.start();
+        api.addEventListener('viewerready', function () {
+          console.log('Sketchfab Viewer is ready');
+
+          // Save default camera position (wait for model to fully settle)
+          setTimeout(function () {
+            api.getCameraLookAt(function (err, camera) {
+              if (!err) {
+                defaultCamera = camera;
+                console.log('Default camera saved:', camera);
+              }
+            });
+          }, 1000);
+
+          // Show/hide reset button based on camera movement
+          api.addEventListener('cameraChanged', function (camera) {
+            if (!defaultCamera) return;
+            const posDiff = Math.abs(camera.position[0] - defaultCamera.position[0]) +
+              Math.abs(camera.position[1] - defaultCamera.position[1]) +
+              Math.abs(camera.position[2] - defaultCamera.position[2]);
+            const targetDiff = Math.abs(camera.target[0] - defaultCamera.target[0]) +
+              Math.abs(camera.target[1] - defaultCamera.target[1]) +
+              Math.abs(camera.target[2] - defaultCamera.target[2]);
+            const btnReset = document.getElementById('btn-reset-view');
+            if (posDiff > 15 || targetDiff > 15) {
+              if (btnReset) btnReset.style.display = 'flex';
+            } else {
+              if (btnReset) btnReset.style.display = 'none';
+            }
+          });
+
+          // Start tracking annotations
+          initTrackingAnnotations(api);
+
+
+
+          api.addEventListener('click', function (info) {
+            console.log('Click info:', info);
+
+            if (info.instanceID) {
+              const id = info.instanceID;
+              if (id === 5) {
+                selectStructure('enamel', false);
+              } else if (id === 45) {
+                selectStructure('dentin', false);
+              } else if (id === 110) {
+                selectStructure('alveolar', false);
+              } else if (id === 95 || id === 60) {
+                selectStructure('saraf_pembuluh', false);
+              } else if (id === 80) {
+                selectStructure('pulpa', false);
+              } else if (id === 25) {
+                if (info.position3D && info.position3D[2] > -40) {
+                  selectStructure('gingiva', false);
+                } else {
+                  selectStructure('cementum', false);
+                }
+              }
+            }
+          }, { pick: 'fast' });
+
+          // Listen to annotation click events in 3D model
+          api.addEventListener('annotationSelect', function (index) {
+            // Skip if this was triggered by sidebar navigation (not a direct 3D model click)
+            if (isNavigatingFromSidebar) {
+              isNavigatingFromSidebar = false;
+              return;
+            }
+            let targetId = null;
+            if (index === 0) targetId = 'enamel';
+            else if (index === 1) targetId = 'dentin';
+            else if (index === 2) targetId = 'gingiva';
+            else if (index === 3) targetId = 'pulpa';
+
+            // Skip if already selected (e.g. saraf_pembuluh shares annotation 3 with pulpa)
+            if (targetId && targetId !== currentId) {
+              selectStructure(targetId, false);
+            }
+          });
+        });
+      },
+      error: function onError() {
+        console.error('Sketchfab API error');
+      },
+      autostart: 1,
+      preload: 1,
+      transparent: 1,
+      ui_annotations: 0,
+      annotations_visible: 0,
+      ui_infos: 0,
+      ui_watermark: 0,
+      ui_settings: 0,
+      ui_help: 1,
+      ui_vr: 0,
+      ui_fullscreen: 1,
+      double_click: 0
+    });
+
+    // UI
+    let currentId = null;
+    let isNavigatingFromSidebar = false;
+
+    function selectStructure(id, trigger3D = true) {
+      stopAudio();
+      if (!TOOTH_DATA[id]) return;
+      currentId = id;
+
+      // Update progress
+      let progress = JSON.parse(localStorage.getItem('tooth_progress') || '[]');
+      if (!progress.includes(id)) {
+        progress.push(id);
+        localStorage.setItem('tooth_progress', JSON.stringify(progress));
+      }
+
+      // Highlight the active structure in the sidebar
+      document.querySelectorAll('.structure-item').forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('data-id') === id) {
+          item.classList.add('active');
+          item.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        }
+      });
+
+      // Highlight the active annotation overlay
+      document.querySelectorAll('.track-anno').forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('data-id') === id) {
+          item.classList.add('active');
+        }
+      });
+
+      // Synchronize to Sketchfab if requested and API is ready
+      if (trigger3D && sketchfabApi) {
+        isNavigatingFromSidebar = true;
+        if (id === 'enamel') {
+          sketchfabApi.gotoAnnotation(0);
+        } else if (id === 'dentin') {
+          sketchfabApi.gotoAnnotation(1);
+        } else if (id === 'gingiva') {
+          sketchfabApi.gotoAnnotation(2);
+        } else if (id === 'pulpa' || id === 'saraf_pembuluh') {
+          sketchfabApi.gotoAnnotation(3);
+        } else {
+          sketchfabApi.unselectAnnotation();
+          isNavigatingFromSidebar = false;
+        }
+      }
+
+      const data = TOOTH_DATA[id];
+      document.getElementById('card-origin').textContent = data.origin.toUpperCase();
+      document.getElementById('card-title').textContent = `${data.nameID} (${data.nameEN})`;
+      let html = `<p style="font-size:17px; color:var(--colors-ink); line-height:1.47; margin-bottom: 20px;">${data.desc}</p>`;
+      if (data.composition && (data.composition.inorganic > 0 || data.composition.organic > 0 || data.composition.water > 0)) {
+        html += `<h3 style="margin-top:24px; margin-bottom:15px; font-size:17px; font-weight:600; border-top:1px solid var(--colors-hairline); padding-top:16px; color:var(--colors-ink);">Komposisi Jaringan</h3>
+          <div style="margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:14px; font-weight:600; color:var(--colors-ink);"><span>Inorganik (Mineral)</span><span style="color:#0066cc;">${data.composition.inorganic}%</span></div>
+            <div style="width:100%; background:#f5f5f7; height:8px; border-radius:4px; margin-bottom:15px; overflow:hidden;"><div style="width:${data.composition.inorganic}%; background:#0066cc; height:100%; border-radius:4px;"></div></div>
+            
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:14px; font-weight:600; color:var(--colors-ink);"><span>Organik</span><span style="color:#34d399;">${data.composition.organic}%</span></div>
+            <div style="width:100%; background:#f5f5f7; height:8px; border-radius:4px; margin-bottom:15px; overflow:hidden;"><div style="width:${data.composition.organic}%; background:#34d399; height:100%; border-radius:4px;"></div></div>
+            
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:14px; font-weight:600; color:var(--colors-ink);"><span>Air</span><span style="color:#8e8e93;">${data.composition.water}%</span></div>
+            <div style="width:100%; background:#f5f5f7; height:8px; border-radius:4px; margin-bottom:15px; overflow:hidden;"><div style="width:${data.composition.water}%; background:#8e8e93; height:100%; border-radius:4px;"></div></div>
+          </div>`;
+      }
+      html += `<h3 style="margin-top:24px; margin-bottom:12px; font-size:17px; font-weight:600; border-top:1px solid var(--colors-hairline); padding-top:16px; color:var(--colors-ink);">Gambaran Umum</h3>
+               <p style="color:var(--colors-ink); line-height:1.47; font-size:17px; margin-bottom: 20px;">${data.overview}</p>`;
+      if (data.struktur && data.struktur.length > 0) {
+        const strList = data.struktur.map(s => `<li style="margin-bottom:6px; color:var(--colors-ink); font-size:17px; line-height:1.47;">${s}</li>`).join('');
+        html += `<h3 style="margin-top:24px; margin-bottom:12px; font-size:17px; font-weight:600; border-top:1px solid var(--colors-hairline); padding-top:16px; color:var(--colors-ink);">Struktur Mikro</h3>
+                 <ul style="padding-left:20px; line-height:1.47; color:var(--colors-ink); margin-bottom: 20px;">${strList}</ul>`;
+      }
+      if (data.klinis && data.klinis !== "-") {
+        html += `<h3 style="margin-top:24px; margin-bottom:12px; font-size:17px; font-weight:600; border-top:1px solid var(--colors-hairline); padding-top:16px; color:var(--colors-ink);">Aplikasi Klinis</h3>
+                 <div class="clinical-callout">
+                   <p style="color:var(--colors-ink); line-height:1.47; font-size:17px; margin-bottom:0;">${data.klinis}</p>
+                 </div>`;
+      }
+      document.getElementById('card-full-content').innerHTML = html;
+      document.getElementById('detail-card').classList.add('active');
+      document.getElementById('viewer-container').classList.add('shifted');
+      document.getElementById('detail-card').scrollTop = 0;
+    }
+
+    function closeCard() {
+      stopAudio();
+      document.getElementById('detail-card').classList.remove('active');
+      document.getElementById('viewer-container').classList.remove('shifted');
+      document.querySelectorAll('.structure-item').forEach(item => item.classList.remove('active'));
+
+      // Clear overlay active states
+      document.querySelectorAll('.track-anno').forEach(item => item.classList.remove('active'));
+
+      // Guard flag: prevent annotationSelect event from triggering during close
+      isNavigatingFromSidebar = true;
+
+      if (sketchfabApi) {
+        sketchfabApi.unselectAnnotation();
+      }
+
+      // Wait for unselectAnnotation to finish before resetting camera
+      setTimeout(function () {
+        isNavigatingFromSidebar = false;
+        resetCameraView();
+      }, 400);
+    }
+
+    function toggleSidebar(show) {
+      const panel = document.getElementById('sidebar-panel');
+      const btn = document.getElementById('btn-show-sidebar');
+      if (show) {
+        panel.classList.remove('collapsed');
+        btn.style.display = 'none';
+      } else {
+        panel.classList.add('collapsed');
+        btn.style.display = 'flex';
+      }
+    }
+
+    // Quiz
+    const ALL_QUESTIONS = [
+      { q: "Mengapa email (enamel) berperan sebagai lapisan pelindung utama pada mahkota gigi?", opts: ["Karena mengandung saraf", "Karena memiliki kandungan mineral yang sangat tinggi", "Karena menghasilkan dentin", "Karena mengandung pembuluh darah"], ans: 1 },
+      { q: "Berapa persen kandungan mineral anorganik pada email (enamel)?", opts: ["70%", "80%", "96%", "45%"], ans: 2 },
+      { q: "Sel yang bertanggung jawab dalam pembentukan email adalah?", opts: ["Odontoblas", "Ameloblas", "Sementoblas", "Fibroblas"], ans: 1 },
+      { q: "Komponen anorganik utama penyusun email dan dentin adalah?", opts: ["Kolagen", "Kalsium Karbonat", "Hidroksiapatit", "Fluorida"], ans: 2 },
+      { q: "Lapisan email paling tebal umumnya ditemukan pada?", opts: ["Area CEJ", "Permukaan akar", "Ujung cusp/incisal", "Gingival margin"], ans: 2 },
+      { q: "Dentin berperan penting dalam struktur gigi karena berfungsi sebagai?", opts: ["Jaringan penyangga utama gigi", "Jaringan pembentuk gingiva", "Jaringan penghasil saliva", "Jaringan pembentuk tulang alveolar"], ans: 0 },
+      { q: "Sel utama yang membentuk dentin adalah?", opts: ["Ameloblas", "Odontoblas", "Sementoblas", "Osteoblas"], ans: 1 },
+      { q: "Secara anatomi, dentin terletak di antara?", opts: ["Email dan Pulpa", "Pulpa dan Gingiva", "Sementum dan Gingiva", "Email dan Gingiva"], ans: 0 },
+      { q: "Lapisan batas antara email dan dentin dikenal sebagai?", opts: ["CEJ", "PDL", "DEJ", "Apical Foramen"], ans: 2 },
+      { q: "Mengapa dentin lebih sensitif dibandingkan email?", opts: ["Karena berhubungan lebih dekat dengan pulpa", "Karena mengandung lebih banyak mineral", "Karena berada di luar gigi", "Karena tidak memiliki fungsi protektif"], ans: 0 },
+      { q: "Pulpa sering disebut jaringan vital gigi karena mengandung?", opts: ["Hidroksiapatit", "Saraf dan pembuluh darah", "Sementum", "Email"], ans: 1 },
+      { q: "Fungsi nutritif pulpa berkaitan dengan kemampuannya untuk?", opts: ["Menyuplai nutrisi ke jaringan gigi", "Membentuk email", "Membentuk gingiva", "Membentuk sementum"], ans: 0 },
+      { q: "Fungsi formatif pulpa adalah?", opts: ["Mengirimkan sinyal nyeri", "Membentuk dentin baru", "Memvaskularisasi email", "Memproduksi sementum"], ans: 1 },
+      { q: "Persentase kandungan air pada pulpa gigi adalah sekitar?", opts: ["10%", "25%", "50%", "75%"], ans: 3 },
+      { q: "Ketika gigi merasakan rangsangan panas atau dingin, jaringan yang paling berperan adalah?", opts: ["Email", "Pulpa", "Sementum", "Gingiva"], ans: 1 },
+      { q: "Pembuluh darah dan saraf utama memasuki gigi melalui?", opts: ["Apical Foramen", "CEJ", "Pulp Horn", "DEJ"], ans: 0 },
+      { q: "Fungsi utama saraf pada pulpa adalah?", opts: ["Membentuk email", "Menghantarkan rangsangan sensorik", "Membentuk dentin", "Menghasilkan saliva"], ans: 1 },
+      { q: "Permukaan akar gigi dilapisi oleh jaringan keras tipis yang disebut?", opts: ["Email", "Pulpa", "Sementum", "Dentin"], ans: 2 },
+      { q: "Fungsi utama sementum adalah?", opts: ["Melindungi mahkota gigi", "Menjadi tempat perlekatan serat periodontal", "Membentuk pulpa", "Menghasilkan email"], ans: 1 },
+      { q: "Sel yang berperan dalam pembentukan sementum adalah?", opts: ["Odontoblas", "Sementoblas", "Ameloblas", "Fibroblas"], ans: 1 },
+      { q: "Jaringan yang menghubungkan akar gigi dengan tulang alveolar adalah?", opts: ["Dentin", "Ligamentum Periodontal", "Pulpa", "Email"], ans: 1 },
+      { q: "Mengapa ligamentum periodontal sering disebut sebagai peredam kejut fisiologis?", opts: ["Karena membentuk email", "Karena menyerap dan mendistribusikan tekanan kunyah", "Karena menghasilkan dentin", "Karena menghasilkan pulpa"], ans: 1 },
+      { q: "Serat kolagen yang tertanam pada sementum dan tulang alveolar dikenal sebagai?", opts: ["Serat Oblique", "Serat Sharpey", "Serat Transseptal", "Serat Apikal"], ans: 1 },
+      { q: "Fungsi utama serat Sharpey adalah?", opts: ["Membentuk email", "Membantu perlekatan gigi pada jaringan pendukung", "Membentuk dentin", "Membentuk pulpa"], ans: 1 },
+      { q: "Tulang alveolar berfungsi sebagai?", opts: ["Pelindung email", "Tempat soket dan penyangga gigi", "Pembentuk pulpa", "Pembentuk sementum"], ans: 1 },
+      { q: "Resorpsi tulang alveolar dapat terjadi apabila?", opts: ["Email aus", "Gigi dicabut atau hilang", "Pulpa membesar", "Gingiva sehat"], ans: 1 },
+      { q: "Akar gigi secara anatomis tertanam di dalam?", opts: ["Pulpa", "Email", "Tulang Alveolar", "DEJ"], ans: 2 },
+      { q: "Warna gingiva yang sehat secara klinis umumnya adalah?", opts: ["Merah cerah", "Coral pink (merah muda)", "Kuning", "Putih pucat"], ans: 1 },
+      { q: "Fungsi utama gingiva adalah?", opts: ["Melindungi jaringan pendukung gigi", "Membentuk email", "Membentuk dentin", "Membentuk pulpa"], ans: 0 },
+      { q: "CEJ (Cementoenamel Junction) merupakan batas anatomis antara?", opts: ["Email dan Pulpa", "Dentin dan Sementum", "Email dan Sementum", "Gingiva dan Tulang Alveolar"], ans: 2 }
+    ];
+
+    let quizData = [], quizIdx = 0, quizScore = 0, answered = false;
+    function openQuiz() {
+      quizData = [...ALL_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 10);
+      quizIdx = 0; quizScore = 0;
+      document.getElementById('quiz-result').style.display = 'none';
+      document.getElementById('quiz-container').style.display = 'block';
+      document.getElementById('quiz-overlay').classList.add('active');
+      renderQuiz();
+    }
+    function closeQuiz() { document.getElementById('quiz-overlay').classList.remove('active'); }
+    function renderQuiz() {
+      answered = false;
+      const q = quizData[quizIdx];
+      document.getElementById('quiz-q').textContent = `(${quizIdx + 1}/10) ${q.q}`;
+      document.getElementById('quiz-feedback').textContent = '';
+      document.getElementById('quiz-next').style.display = 'none';
+      const optsDiv = document.getElementById('quiz-options');
+      optsDiv.innerHTML = '';
+      q.opts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-btn';
+        btn.textContent = opt;
+        btn.onclick = () => answerQuiz(i, btn);
+        optsDiv.appendChild(btn);
+      });
+    }
+    function answerQuiz(i, btn) {
+      if (answered) return;
+      answered = true;
+      const q = quizData[quizIdx];
+      if (i === q.ans) {
+        quizScore++;
+        btn.style.background = '#e6f4ea';
+        btn.style.borderColor = '#34a853';
+        btn.style.color = '#137333';
+        document.getElementById('quiz-feedback').innerHTML = '<span style="color:#137333">✓ Benar!</span>';
+      } else {
+        btn.style.background = '#fce8e6';
+        btn.style.borderColor = '#ea4335';
+        btn.style.color = '#c5221f';
+        document.getElementById('quiz-feedback').innerHTML = '<span style="color:#c5221f">✗ Salah.</span>';
+        const correctBtn = document.getElementById('quiz-options').children[q.ans];
+        correctBtn.style.background = '#e6f4ea';
+        correctBtn.style.borderColor = '#34a853';
+        correctBtn.style.color = '#137333';
+      }
+      document.getElementById('quiz-next').style.display = 'block';
+    }
+    function nextQuiz() {
+      quizIdx++;
+      if (quizIdx >= quizData.length) {
+        document.getElementById('quiz-container').style.display = 'none';
+        document.getElementById('quiz-result').style.display = 'block';
+        document.getElementById('quiz-score').textContent = `${quizScore}/10`;
+      } else {
+        renderQuiz();
+      }
+    }
+    // ===== TRACKING ANNOTATIONS SYSTEM =====
+    // 3D world positions for each annotation point on the tooth model
+    // Coordinates gathered by clicking each structure on the model and reading position3D from debug overlay
+    // Model coordinate system: X ≈ -55 (face), Y = front(-)/back(+), Z = top(+)/bottom(-)
+    const ANNOTATION_POINTS = [
+      { id: 'enamel', title: 'Email', subtitle: '(Enamel)', pos3D: [-58, -40, 90], labelSide: 'right' },
+      { id: 'dentin', title: 'Dentin', subtitle: '(Dentin)', pos3D: [-55, -55, 50], labelSide: 'right' },
+      { id: 'pulpa', title: 'Kamar Pulpa', subtitle: '(Pulp cavity)', pos3D: [-56, -45, 10], labelSide: 'left' },
+      { id: 'cementum', title: 'Sementum', subtitle: '(Cementum)', pos3D: [-54, -81, -60], labelSide: 'right' },
+      { id: 'gingiva', title: 'Gusi', subtitle: '(Gingiva)', pos3D: [-62, -90, -12], labelSide: 'right' },
+      { id: 'ligament', title: 'Ligamentum Periodontal', subtitle: '(PDL)', pos3D: [-53, -90, -115], labelSide: 'right' },
+      { id: 'saraf_pembuluh', title: 'Saraf & Pembuluh', subtitle: '(Vessels & nerves)', pos3D: [-55, -50, -66], labelSide: 'left' },
+      { id: 'alveolar', title: 'Tulang Alveolar', subtitle: '(Alveolar bone)', pos3D: [-52, -110, -210], labelSide: 'right' }
+    ];
+
+    let trackingAnnoElements = {};
+
+    function initTrackingAnnotations(api) {
+      const container = document.getElementById('annotations-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      // Create HTML annotation elements for each point
+      ANNOTATION_POINTS.forEach(anno => {
+        const el = document.createElement('div');
+        el.className = 'track-anno hidden';
+        el.setAttribute('data-id', anno.id);
+        el.onclick = () => selectStructure(anno.id);
+
+        if (anno.labelSide === 'left') {
+          // Label on the left: [label] [line] [dot]
+          el.style.flexDirection = 'row-reverse';
+          el.innerHTML = `
+            <div class="anno-dot"></div>
+            <div class="anno-line"></div>
+            <div class="anno-label">
+              <span class="anno-title">${anno.title}</span>
+              <span class="anno-subtitle">${anno.subtitle}</span>
+            </div>
+          `;
+        } else {
+          // Label on the right: [dot] [line] [label]
+          el.innerHTML = `
+            <div class="anno-dot"></div>
+            <div class="anno-line"></div>
+            <div class="anno-label">
+              <span class="anno-title">${anno.title}</span>
+              <span class="anno-subtitle">${anno.subtitle}</span>
+            </div>
+          `;
+        }
+
+        container.appendChild(el);
+        trackingAnnoElements[anno.id] = el;
+      });
+
+      // Start the tracking loop
+      function updateAnnotations() {
+        const iframeRect = iframe.getBoundingClientRect();
+        const containerRect = container.getBoundingClientRect();
+
+        let pending = ANNOTATION_POINTS.length;
+
+        ANNOTATION_POINTS.forEach(anno => {
+          api.getWorldToScreenCoordinates(anno.pos3D, function (coord) {
+            const el = trackingAnnoElements[anno.id];
+            if (!el) return;
+
+            // canvasCoord is relative to the iframe canvas
+            const cx = coord.canvasCoord[0];
+            const cy = coord.canvasCoord[1];
+
+            // Convert to container-relative coordinates
+            const x = iframeRect.left - containerRect.left + cx;
+            const y = iframeRect.top - containerRect.top + cy;
+
+            // Check if the point is visible (within bounds and in front of camera)
+            const inBounds = cx >= -50 && cx <= iframeRect.width + 50 &&
+              cy >= -50 && cy <= iframeRect.height + 50;
+
+            // glCoord z < 1 means in front of camera
+            const inFront = coord.canvasCoord[0] !== undefined;
+
+            if (inBounds && inFront) {
+              el.classList.remove('hidden');
+
+              if (anno.labelSide === 'left') {
+                // Anchor on the dot (right side of the flex container)
+                el.style.left = 'auto';
+                el.style.right = (containerRect.width - x) + 'px';
+                el.style.top = (y - 15) + 'px';
+              } else {
+                // Anchor on the dot (left side of the flex container)
+                el.style.left = x + 'px';
+                el.style.right = 'auto';
+                el.style.top = (y - 15) + 'px';
+              }
+            } else {
+              el.classList.add('hidden');
+            }
+
+            pending--;
+          });
+        });
+
+        requestAnimationFrame(updateAnnotations);
+      }
+
+      // Give the viewer a moment to settle before starting
+      setTimeout(() => {
+        updateAnnotations();
+      }, 500);
+    }
+  </script>
+</body>
+
+</html>
